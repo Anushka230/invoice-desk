@@ -1,0 +1,10 @@
+po_number,vendor_id,description,currency,net_amount,tax_rate,total_amount,allow_partial,status,issued_on
+PO-10231,V001,Safety gloves; steel fastener kits; hi-vis vests,USD,12400.00,8,13392.00,no,open,2026-10-20
+PO-10244,V002,Freight and warehousing services Q4,USD,30000.00,0,30000.00,yes,open,2026-10-01
+PO-10257,V003,Office desks (height adjustable) x8,USD,9600.00,10,10560.00,no,open,2026-10-27
+PO-10263,V004,Annual cloud hosting subscription,USD,24000.00,0,24000.00,no,open,2026-09-15
+PO-10266,V004,Monitoring and support add-on,USD,4800.00,0,4800.00,no,open,2026-10-12
+PO-10270,V005,Q4 strategy workshop facilitation and report,USD,6000.00,5,6300.00,no,open,2026-10-30
+PO-10271,V005,Brand audit and recommendations,USD,5800.00,5,6090.00,no,open,2026-11-02
+PO-10284,V006,Printed product catalogues 2027,USD,3200.00,8,3456.00,no,open,2026-11-05
+PO-10190,V001,Pallet racking spares,USD,2100.00,8,2268.00,no,closed,2026-08-12

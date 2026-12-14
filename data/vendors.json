@@ -1,0 +1,9 @@
+[
+  {"id": "V001", "name": "Northwind Industrial Supply Ltd", "aliases": ["Northwind Industrial"], "tax_id": "83-1204417", "status": "approved", "email": "ar@northwind-industrial.example"},
+  {"id": "V002", "name": "Bluepeak Logistics LLC", "aliases": ["Bluepeak"], "tax_id": "47-3318820", "status": "approved", "email": "billing@bluepeak-logistics.example"},
+  {"id": "V003", "name": "Meridian Office Solutions Inc", "aliases": ["Meridian Office"], "tax_id": "52-9071134", "status": "approved", "email": "accounts@meridian-office.example"},
+  {"id": "V004", "name": "Kestrel Cloud Services Inc", "aliases": ["Kestrel Cloud"], "tax_id": "61-4420981", "status": "approved", "email": "invoices@kestrelcloud.example"},
+  {"id": "V005", "name": "Harlow & Finch Consulting", "aliases": ["Harlow and Finch"], "tax_id": "36-7765102", "status": "approved", "email": "finance@harlowfinch.example"},
+  {"id": "V006", "name": "Tandem Print Works", "aliases": ["Tandem Print"], "tax_id": "20-5538146", "status": "approved", "email": "office@tandemprint.example"},
+  {"id": "V007", "name": "Ridgeline Freight Co", "aliases": ["Ridgeline Freight"], "tax_id": "74-1109226", "status": "suspended", "email": "ar@ridgeline-freight.example"}
+]

@@ -1,0 +1,7 @@
+flask
+pymupdf
+rapidocr-onnxruntime
+requests
+reportlab
+pillow
+pytest

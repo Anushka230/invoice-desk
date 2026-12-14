@@ -1,0 +1,13 @@
+{
+  "tolerance_pct": 1.0,
+  "review_band_pct": 5.0,
+  "max_invoice_age_days": 120,
+  "min_infer_confidence": 0.70,
+  "infer_margin": 0.15,
+  "auto_approve_inferred_po": false,
+  "ocr_min_confidence": 0.85,
+  "arithmetic_tolerance": 0.02,
+  "required_fields": ["vendor", "invoice_number", "invoice_date", "total"],
+  "llm": {"enabled": true, "model": "llama3.2:3b", "url": "http://localhost:11434", "timeout_s": 90},
+  "stage_pause_s": 0.35
+}
