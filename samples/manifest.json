@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01_northwind_clean.pdf",
+    "title": "Clean invoice, exact PO match",
+    "expect": "APPROVE",
+    "exercises": "Happy path. Itemised, tax shown separately, PO cited."
+  },
+  {
+    "file": "02_kestrel_small_variance.pdf",
+    "title": "A little over the PO",
+    "expect": "APPROVE",
+    "exercises": "Amount is $180 (0.75%) over the PO. Inside the 1% tolerance, approved with a note."
+  },
+  {
+    "file": "03_kestrel_over_tolerance.pdf",
+    "title": "Over tolerance, under the reject line",
+    "expect": "REVIEW",
+    "exercises": "3.5% over the PO because of an unapproved support uplift. A person decides."
+  },
+  {
+    "file": "04_bluepeak_split_1.pdf",
+    "title": "Split PO: first invoice",
+    "expect": "APPROVE",
+    "exercises": "EDGE CASE: PO-10244 is $30,000 and the vendor bills in pieces. This is piece one ($18,000)."
+  },
+  {
+    "file": "05_bluepeak_split_2.pdf",
+    "title": "Split PO: second invoice",
+    "expect": "APPROVE",
+    "exercises": "EDGE CASE: remaining balance is exactly $12,000, so this settles the PO."
+  },
+  {
+    "file": "06_bluepeak_overbill.pdf",
+    "title": "Split PO: one invoice too many",
+    "expect": "REJECT",
+    "exercises": "EDGE CASE: PO-10244 is already fully billed. Vendor sends another $4,500."
+  },
+  {
+    "file": "07_meridian_scanned.pdf",
+    "title": "Scanned image, no text layer",
+    "expect": "APPROVE",
+    "exercises": "EDGE CASE: the PDF is a photo of a page. Goes through OCR, and low confidence would be flagged."
+  },
+  {
+    "file": "08_harlow_no_po.pdf",
+    "title": "No PO number on the invoice",
+    "expect": "REVIEW",
+    "exercises": "EDGE CASE: PO is implied. Matched by vendor, amount and wording, then confirmed by a person."
+  },
+  {
+    "file": "09_northwind_resent.pdf",
+    "title": "Same invoice sent again",
+    "expect": "REJECT",
+    "exercises": "EDGE CASE: the vendor resends 01 as a 'reminder', number reformatted (NW 20418). Different file, same invoice."
+  },
+  {
+    "file": "10_tandem_missing_info.pdf",
+    "title": "No invoice number, no date",
+    "expect": "HOLD",
+    "exercises": "Required fields are missing. Process holds and drafts a note to the vendor instead of guessing."
+  },
+  {
+    "file": "11_orion_unknown_vendor.pdf",
+    "title": "Vendor not on the approved list",
+    "expect": "REJECT",
+    "exercises": "Vendor isn't in the master. Rejected and pointed to onboarding."
+  },
+  {
+    "file": "12_tandem_tax_included.pdf",
+    "title": "Tax baked into one price",
+    "expect": "APPROVE",
+    "exercises": "Single bundled line, tax only mentioned as 'incl. 8%'. Net is backed out and checked against the PO."
+  }
+]
