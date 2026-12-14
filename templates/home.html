@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="intro">
+  <h1>Drop an invoice, get a decision you can explain.</h1>
+  <p>Each invoice is read, matched to a purchase order, checked against the AP rules, and ends in one of four outcomes:
+     approve, review, hold or reject. Every step is shown as it runs.</p>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Upload an invoice</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg" hidden>
+      <strong id="dropTitle">Choose a file or drop it here</strong>
+      <span id="dropSub">PDF, PNG or JPG. Scanned pages are read with OCR.</span>
+    </label>
+    <button class="btn primary" id="go" disabled>Process invoice</button>
+    <p class="err" id="err"></p>
+  </section>
+
+  <section class="card">
+    <h2>Recent runs</h2>
+    <div id="recent" class="recent"><p class="muted">Nothing processed yet.</p></div>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Test invoices</h2>
+    <p class="muted">Twelve generated invoices covering the happy path and the awkward cases. Run 04 to 06 in order, the split PO depends on what's already been approved.</p>
+  </div>
+  <table class="table samples">
+    <thead><tr><th>#</th><th>Invoice</th><th>What it tests</th><th>Expected</th><th></th></tr></thead>
+    <tbody>
+    {% for n, s in samples %}
+      <tr>
+        <td class="num">{{ '%02d' % n }}</td>
+        <td><strong>{{ s.title }}</strong><div class="muted file">{{ s.file }}</div></td>
+        <td>{{ s.exercises }}</td>
+        <td><span class="pill {{ s.expect|lower }}">{{ s.expect|lower }}</span></td>
+        <td><button class="btn small run-sample" data-file="{{ s.file }}">Run</button></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='home.js') }}"></script>{% endblock %}

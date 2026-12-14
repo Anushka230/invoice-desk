@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Invoice Desk{% endblock %}
+{% block body %}
+<div class="dash-head">
+  <h1>Dashboard</h1>
+  <div class="spacer"></div>
+  <button class="btn small ghost" id="reset">Reset demo data</button>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="grid-2 wide-left">
+  <section class="card">
+    <div class="card-head"><h2>Runs</h2>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">All</button>
+        <button data-f="APPROVE">Approved</button>
+        <button data-f="REVIEW">Review</button>
+        <button data-f="HOLD">Hold</button>
+        <button data-f="REJECT">Rejected</button>
+      </div>
+    </div>
+    <table class="table runs">
+      <thead><tr><th>When</th><th>Invoice</th><th>Vendor</th><th class="r">Total</th><th>PO</th><th>Outcome</th><th class="r">Time</th></tr></thead>
+      <tbody id="runRows"></tbody>
+    </table>
+    <p class="muted empty" id="emptyRuns" hidden>No runs yet. Process an invoice and it will show up here.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>PO balances</h2><p class="muted">Approved invoices only.</p></div>
+    <div id="ledger"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='dashboard.js') }}"></script>{% endblock %}

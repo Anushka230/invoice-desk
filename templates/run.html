@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Run {{ run_id }} · Invoice Desk{% endblock %}
+{% block body %}
+<div class="run-head">
+  <a class="back" href="/">&larr; New invoice</a>
+  <h1 id="runTitle">Run {{ run_id }}</h1>
+  <span id="runStatus" class="pill running">running</span>
+</div>
+
+<div class="run-layout">
+  <div class="run-main">
+    <ol class="stages" id="stages">
+      {% for key, label in stages %}
+      <li class="stage pending" id="st-{{ key }}" data-stage="{{ key }}">
+        <div class="mark"></div>
+        <div class="stage-body">
+          <div class="stage-top">
+            <span class="stage-name">{{ label }}</span>
+            <span class="stage-ms"></span>
+          </div>
+          <div class="stage-sum"></div>
+          <div class="stage-detail"></div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div id="outcome"></div>
+  </div>
+  <aside class="run-side">
+    <div class="card preview">
+      <div class="card-head"><h2>Document</h2></div>
+      <div id="docWrap"></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.RUN_ID = "{{ run_id }}";</script>
+<script src="{{ url_for('static', filename='run.js') }}"></script>
+{% endblock %}

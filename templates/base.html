@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Invoice Desk{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Invoice Desk <span>AP triage</span></a>
+    <nav>
+      <a href="/" class="{{ 'on' if page == 'home' }}">Process</a>
+      <a href="/dashboard" class="{{ 'on' if page == 'dashboard' }}">Dashboard</a>
+    </nav>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
